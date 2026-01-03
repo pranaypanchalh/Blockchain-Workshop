@@ -1,0 +1,295 @@
+[
+    {
+        "name": "Unchecked Arithmetics",
+        "description": "Arithmetic operations without overflow checks can lead to unexpected behavior, incorrect calculations, or security vulnerabilities when values exceed their maximum limits.",
+        "severity": "Low",
+        "certainty": "Medium",
+        "locations": [
+            "/workspace/packages/erc20/src/erc20.rs:85:24-27",
+            "/workspace/packages/erc20/src/erc20.rs:69:12-21",
+            "/workspace/packages/erc20/src/erc20.rs:98:12-16",
+            "/workspace/packages/erc20/src/erc20.rs:85:24-27",
+            "/workspace/packages/erc20/src/erc20.rs:85:24-27",
+            "/workspace/packages/erc20/src/erc20.rs:85:24-27",
+            "/workspace/packages/erc20/src/erc20.rs:85:24-27",
+            "/workspace/radar/api/tests/mocks/unrestricted_minting/bad/src/lib.rs:14:12-16",
+            "/workspace/radar/api/tests/mocks/unchecked_arithmetics/bad/src/lib.rs:16:22-25",
+            "/workspace/radar/api/tests/mocks/unrestricted_minting/good/src/lib.rs:16:12-16",
+            "/workspace/radar/api/tests/mocks/incorrect_ceiling_division/good/src/lib.rs:12:36-41",
+            "/workspace/radar/api/tests/mocks/incorrect_ceiling_division/good/src/lib.rs:12:36-41",
+            "/workspace/radar/api/tests/mocks/incorrect_token_calculation/bad/src/lib.rs:14:12-16",
+            "/workspace/radar/api/tests/mocks/incorrect_token_calculation/good/src/lib.rs:14:12-16",
+            "/workspace/radar/api/tests/mocks/invalid_function_attributes/good/src/lib.rs:18:22-25",
+            "/workspace/radar/api/tests/mocks/division_before_multiplication/bad/src/lib.rs:9:12-25",
+            "/workspace/radar/api/tests/mocks/division_before_multiplication/good/src/lib.rs:9:54-60",
+            "/workspace/radar/api/tests/mocks/exponential_calculation_complexity/bad/src/lib.rs:13:12-21",
+            "/workspace/radar/api/tests/mocks/exponential_calculation_complexity/bad/src/lib.rs:14:17-23",
+            "/workspace/radar/api/tests/mocks/exponential_calculation_complexity/good/src/lib.rs:13:12-21"
+        ]
+    },
+    {
+        "name": "Improper External Account Access",
+        "description": "Detects incorrect patterns for accessing external accounts or making external calls. Using wrong access patterns can cause transaction failures or security vulnerabilities.",
+        "severity": "Medium",
+        "certainty": "Low",
+        "locations": [
+            "/workspace/radar/api/tests/mocks/improper_external_account_access/bad/src/lib.rs:13:12-21"
+        ]
+    },
+    {
+        "name": "Exponential Calculation Complexity",
+        "description": "Nested iterations with multiplication operations can cause exponential gas costs and DoS vulnerabilities.",
+        "severity": "Medium",
+        "certainty": "Low",
+        "locations": [
+            "/workspace/radar/api/tests/mocks/exponential_calculation_complexity/bad/src/lib.rs:13:12-21"
+        ]
+    },
+    {
+        "name": "Random Authority Generation",
+        "description": "Detects generation of random/unique Pubkey for authority which bypasses proper authority validation.",
+        "severity": "Low",
+        "certainty": "Low",
+        "locations": [
+            "/workspace/radar/api/tests/mocks/cpi_authority_bypass/bad/src/lib.rs:10:33-43"
+        ]
+    },
+    {
+        "name": "PDA Sharing",
+        "description": "Reuse of a PDA across multiple authority domains can lead to unauthorized data or funds access.",
+        "severity": "Low",
+        "certainty": "Low",
+        "locations": [
+            "/workspace/packages/erc20/src/erc20.rs:68:34-42",
+            "/workspace/radar/api/tests/mocks/pda_sharing/bad/src/lib.rs:18:16-24",
+            "/workspace/radar/api/tests/mocks/duplicate_mutable_accounts/bad/src/lib.rs:9:12-20",
+            "/workspace/radar/api/tests/mocks/duplicate_mutable_accounts/good/src/lib.rs:9:12-20",
+            "/workspace/radar/api/tests/mocks/missing_transfer_amount_validation/bad/src/lib.rs:18:16-24",
+            "/workspace/radar/api/tests/mocks/missing_transfer_amount_validation/good/src/lib.rs:23:16-24"
+        ]
+    },
+    {
+        "name": "Unprotected Initialization with Parameters",
+        "description": "Initialization functions that accept configuration parameters should verify caller authorization to prevent malicious actors from initializing the contract with attacker-controlled values.",
+        "severity": "High",
+        "certainty": "High",
+        "locations": [
+            "/workspace/radar/api/tests/mocks/multisig_initialization_vulnerability/bad/src/lib.rs:15:12-22",
+            "/workspace/radar/api/tests/mocks/missing_access_control_initialization/good/src/lib.rs:15:12-22",
+            "/workspace/radar/api/tests/mocks/multisig_initialization_vulnerability/good/src/lib.rs:16:12-22"
+        ]
+    },
+    {
+        "name": "Division Before Multiplication",
+        "description": "Performing division before multiplication causes precision loss due to truncation, leading to incorrect calculations in financial operations.",
+        "severity": "Medium",
+        "certainty": "Medium",
+        "locations": [
+            "/workspace/radar/api/tests/mocks/division_before_multiplication/bad/src/lib.rs:9:54-60"
+        ]
+    },
+    {
+        "name": "Account Data Matching",
+        "description": "Unpacking account structures without verifying authorization might allow an attacker to view or modify account data unintentionally. Therefore, account unpack operations should be accompanied by appropriate ownership verification.",
+        "severity": "Low",
+        "certainty": "Low",
+        "locations": [
+            "/workspace/radar/api/tests/mocks/missing_owner_check/bad/src/lib.rs:13:46-52",
+            "/workspace/radar/api/tests/mocks/account_data_matching/bad/src/lib.rs:13:46-52"
+        ]
+    },
+    {
+        "name": "Unauthorized State Modification",
+        "description": "Functions that modify critical state variables without proper access control checks allow any user to manipulate contract state, leading to unauthorized changes and potential exploitation.",
+        "severity": "High",
+        "certainty": "Medium",
+        "locations": [
+            "/workspace/packages/erc20/src/erc20.rs:69:12-21",
+            "/workspace/packages/erc20/src/erc20.rs:98:12-16",
+            "/workspace/packages/erc20/src/erc20.rs:118:12-16",
+            "/workspace/radar/api/tests/mocks/missing_security_documentation/bad/src/lib.rs:15:12-30",
+            "/workspace/radar/api/tests/mocks/missing_security_documentation/good/src/lib.rs:15:12-30",
+            "/workspace/radar/api/tests/mocks/missing_access_control_initialization/bad/src/lib.rs:15:12-22",
+            "/workspace/radar/api/tests/mocks/missing_access_control_initialization/good/src/lib.rs:15:12-22",
+            "/workspace/radar/api/tests/mocks/multisig_initialization_vulnerability/good/src/lib.rs:16:12-22"
+        ]
+    },
+    {
+        "name": "Missing Access Control in Initialization",
+        "description": "Initialization functions without proper access control or reinitialization protection allow attackers to reset contract state and take ownership.",
+        "severity": "High",
+        "certainty": "Medium",
+        "locations": [
+            "/workspace/radar/api/tests/mocks/missing_access_control_initialization/bad/src/lib.rs:15:12-22",
+            "/workspace/radar/api/tests/mocks/missing_access_control_initialization/good/src/lib.rs:15:12-22",
+            "/workspace/radar/api/tests/mocks/multisig_initialization_vulnerability/good/src/lib.rs:16:12-22"
+        ]
+    },
+    {
+        "name": "Type Cosplay",
+        "description": "Type cosplay vulnerability occurs when a program fails to validate that an account is of the expected type, allowing malicious accounts to masquerade as legitimate program accounts.",
+        "severity": "Low",
+        "certainty": "Low",
+        "locations": [
+            "/workspace/radar/api/tests/mocks/type_cosplay/bad/src/lib.rs:11:33-48"
+        ]
+    },
+    {
+        "name": "Account Reinitialization",
+        "description": "When account initialization is not properly validated against reinitialization attempts, callers of the program may try to reinitialize an existing account to manipulate its data and state.",
+        "severity": "High",
+        "certainty": "High",
+        "locations": [
+            "/workspace/radar/api/tests/mocks/account_reinitialization/bad/src/lib.rs:9:12-22",
+            "/workspace/radar/api/tests/mocks/anchor-test/programs/anchor-test/src/lib.rs:9:12-22",
+            "/workspace/radar/api/tests/mocks/missing_access_control_initialization/bad/src/lib.rs:15:12-22",
+            "/workspace/radar/api/tests/mocks/multisig_initialization_vulnerability/bad/src/lib.rs:15:12-22",
+            "/workspace/radar/api/tests/mocks/anchor-test-2/programs/my-contracts/anchor-test-program-1/src/lib.rs:9:12-22",
+            "/workspace/radar/api/tests/mocks/anchor-test-2/programs/my-contracts/anchor-test-program-2/src/lib.rs:9:12-22"
+        ]
+    },
+    {
+        "name": "Missing Owner Check",
+        "description": "The Account struct includes an owner field indicating the key associated with that account's owner. This field should be used to ensure a caller of an owner-only intended functionality, is in fact the owner.",
+        "severity": "Low",
+        "certainty": "Low",
+        "locations": [
+            "/workspace/radar/api/tests/mocks/pda_sharing/bad/src/lib.rs:23:3-9",
+            "/workspace/radar/api/tests/mocks/pda_sharing/good/src/lib.rs:30:3-9",
+            "/workspace/radar/api/tests/mocks/type_cosplay/bad/src/lib.rs:18:3-9",
+            "/workspace/radar/api/tests/mocks/type_cosplay/good/src/lib.rs:17:3-9",
+            "/workspace/radar/api/tests/mocks/missing_owner_check/bad/src/lib.rs:20:3-9",
+            "/workspace/radar/api/tests/mocks/cpi_authority_bypass/bad/src/lib.rs:17:3-9",
+            "/workspace/radar/api/tests/mocks/missing_signer_check/bad/src/lib.rs:15:3-9",
+            "/workspace/radar/api/tests/mocks/account_data_matching/bad/src/lib.rs:22:3-9",
+            "/workspace/radar/api/tests/mocks/cpi_authority_bypass/good/src/lib.rs:20:3-9",
+            "/workspace/radar/api/tests/mocks/missing_signer_check/good/src/lib.rs:15:3-9",
+            "/workspace/radar/api/tests/mocks/account_precreation_dos/bad/src/lib.rs:17:3-9",
+            "/workspace/radar/api/tests/mocks/account_reinitialization/bad/src/lib.rs:17:3-9",
+            "/workspace/radar/api/tests/mocks/account_reinitialization/good/src/lib.rs:20:3-9",
+            "/workspace/radar/api/tests/mocks/duplicate_mutable_accounts/bad/src/lib.rs:16:3-9",
+            "/workspace/radar/api/tests/mocks/closing_accounts_insecurely/bad/src/lib.rs:17:3-9",
+            "/workspace/radar/api/tests/mocks/duplicate_mutable_accounts/good/src/lib.rs:16:3-9",
+            "/workspace/radar/api/tests/mocks/unvalidated_sysvar_accounts/bad/src/lib.rs:19:3-9",
+            "/workspace/radar/api/tests/mocks/anchor-test/programs/anchor-test/src/lib.rs:14:3-9",
+            "/workspace/radar/api/tests/mocks/closing_accounts_insecurely/good/src/lib.rs:17:3-9",
+            "/workspace/radar/api/tests/mocks/unvalidated_sysvar_accounts/good/src/lib.rs:24:3-9",
+            "/workspace/radar/api/tests/mocks/division_before_multiplication/bad/src/lib.rs:15:3-9",
+            "/workspace/radar/api/tests/mocks/division_before_multiplication/good/src/lib.rs:15:3-9",
+            "/workspace/radar/api/tests/mocks/arbitrary_cross_program_invocation/bad/src/lib.rs:21:3-9",
+            "/workspace/radar/api/tests/mocks/missing_bump_seed_canonicalization/bad/src/lib.rs:21:3-9",
+            "/workspace/radar/api/tests/mocks/missing_transfer_amount_validation/bad/src/lib.rs:23:3-9",
+            "/workspace/radar/api/tests/mocks/arbitrary_cross_program_invocation/good/src/lib.rs:27:3-9",
+            "/workspace/radar/api/tests/mocks/missing_bump_seed_canonicalization/good/src/lib.rs:21:3-9",
+            "/workspace/radar/api/tests/mocks/missing_transfer_amount_validation/good/src/lib.rs:28:3-9",
+            "/workspace/radar/api/tests/mocks/anchor-test-2/programs/my-contracts/anchor-test-program-1/src/lib.rs:14:3-9",
+            "/workspace/radar/api/tests/mocks/anchor-test-2/programs/my-contracts/anchor-test-program-2/src/lib.rs:14:3-9"
+        ]
+    },
+    {
+        "name": "Unrestricted Token Minting",
+        "description": "Public mint functions without access control allow anyone to mint unlimited tokens, completely breaking the token economics and security model.",
+        "severity": "Medium",
+        "certainty": "Medium",
+        "locations": [
+            "/workspace/packages/erc20/src/lib.rs:45:12-19",
+            "/workspace/packages/erc20/src/erc20.rs:98:12-16",
+            "/workspace/radar/api/tests/mocks/unrestricted_minting/bad/src/lib.rs:14:12-16"
+        ]
+    },
+    {
+        "name": "Missing Signer Check",
+        "description": "Signer checks verify whether an account owner has authorized the requested transaction. Failing to perform these checks might result in unintended operations executable by any account.",
+        "severity": "Low",
+        "certainty": "Low",
+        "locations": [
+            "/workspace/radar/api/tests/mocks/pda_sharing/bad/src/lib.rs:23:3-9",
+            "/workspace/radar/api/tests/mocks/missing_owner_check/bad/src/lib.rs:20:3-9",
+            "/workspace/radar/api/tests/mocks/missing_signer_check/bad/src/lib.rs:15:3-9",
+            "/workspace/radar/api/tests/mocks/account_data_matching/bad/src/lib.rs:22:3-9",
+            "/workspace/radar/api/tests/mocks/account_data_matching/good/src/lib.rs:26:3-9",
+            "/workspace/radar/api/tests/mocks/duplicate_mutable_accounts/bad/src/lib.rs:16:3-9",
+            "/workspace/radar/api/tests/mocks/closing_accounts_insecurely/bad/src/lib.rs:17:3-9",
+            "/workspace/radar/api/tests/mocks/duplicate_mutable_accounts/good/src/lib.rs:16:3-9",
+            "/workspace/radar/api/tests/mocks/unvalidated_sysvar_accounts/bad/src/lib.rs:19:3-9",
+            "/workspace/radar/api/tests/mocks/anchor-test/programs/anchor-test/src/lib.rs:14:3-9",
+            "/workspace/radar/api/tests/mocks/closing_accounts_insecurely/good/src/lib.rs:17:3-9",
+            "/workspace/radar/api/tests/mocks/unvalidated_sysvar_accounts/good/src/lib.rs:24:3-9",
+            "/workspace/radar/api/tests/mocks/division_before_multiplication/bad/src/lib.rs:15:3-9",
+            "/workspace/radar/api/tests/mocks/division_before_multiplication/good/src/lib.rs:15:3-9",
+            "/workspace/radar/api/tests/mocks/anchor-test-2/programs/my-contracts/anchor-test-program-1/src/lib.rs:14:3-9",
+            "/workspace/radar/api/tests/mocks/anchor-test-2/programs/my-contracts/anchor-test-program-2/src/lib.rs:14:3-9"
+        ]
+    },
+    {
+        "name": "Account Precreation DoS",
+        "description": "Detects unsafe account owner assignments without prior validation.",
+        "severity": "Low",
+        "certainty": "Low",
+        "locations": [
+            "/workspace/radar/api/tests/mocks/account_precreation_dos/bad/src/lib.rs:9:12-27",
+            "/workspace/radar/api/tests/mocks/account_reinitialization/bad/src/lib.rs:9:12-22",
+            "/workspace/radar/api/tests/mocks/account_reinitialization/good/src/lib.rs:9:12-22",
+            "/workspace/radar/api/tests/mocks/missing_access_control_initialization/bad/src/lib.rs:15:12-22",
+            "/workspace/radar/api/tests/mocks/multisig_initialization_vulnerability/bad/src/lib.rs:15:12-22",
+            "/workspace/radar/api/tests/mocks/missing_access_control_initialization/good/src/lib.rs:15:12-22",
+            "/workspace/radar/api/tests/mocks/multisig_initialization_vulnerability/good/src/lib.rs:16:12-22"
+        ]
+    },
+    {
+        "name": "Closing Accounts Insecurely",
+        "description": "Closing accounts in Solana requires transferring the lamports remaining in the account. When lamports are zeroed, the Solana runtime eventually closes the account. Improperly setting the account for closure could cause account reinitialization type attacks.",
+        "severity": "Medium",
+        "certainty": "Low",
+        "locations": [
+            "/workspace/radar/api/tests/mocks/closing_accounts_insecurely/bad/src/lib.rs:11:64-74"
+        ]
+    },
+    {
+        "name": "Incorrect Token Calculation",
+        "description": "Using balance_of instead of reserves in AMM calculations allows price manipulation attacks.",
+        "severity": "High",
+        "certainty": "Medium",
+        "locations": [
+            "/workspace/radar/api/tests/mocks/incorrect_token_calculation/bad/src/lib.rs:14:12-16"
+        ]
+    },
+    {
+        "name": "Arbitrary Cross-Program Invocation",
+        "description": "If not validated properly, when a program implements a Cross-Program Invocation, callers of the program may provide an arbitrary or untrusted program - manipulating the program to call instructions on an untrusted target program.",
+        "severity": "Medium",
+        "certainty": "Medium",
+        "locations": [
+            "/workspace/radar/api/tests/mocks/arbitrary_cross_program_invocation/bad/src/lib.rs:10:12-24"
+        ]
+    },
+    {
+        "name": "Incorrect Ceiling Division",
+        "description": "Financial calculations involving division should use ceiling division (div_ceil or checked_ceil_div) to avoid rounding errors that benefit attackers.",
+        "severity": "Medium",
+        "certainty": "Low",
+        "locations": [
+            "/workspace/radar/api/tests/mocks/integer_division_overflow/bad/src/lib.rs:12:12-21"
+        ]
+    },
+    {
+        "name": "Integer Division Overflow",
+        "description": "Division operations without checked_div can cause panics on division by zero or overflow conditions.",
+        "severity": "Low",
+        "certainty": "Medium",
+        "locations": [
+            "/workspace/radar/api/tests/mocks/integer_division_overflow/bad/src/lib.rs:12:12-21",
+            "/workspace/radar/api/tests/mocks/incorrect_ceiling_division/bad/src/lib.rs:12:12-28",
+            "/workspace/radar/api/tests/mocks/incorrect_ceiling_division/good/src/lib.rs:12:12-28"
+        ]
+    },
+    {
+        "name": "Invalid Function Attributes",
+        "description": "Payable functions that don't handle the received value are likely bugs or can lead to locked funds.",
+        "severity": "Low",
+        "certainty": "Low",
+        "locations": [
+            "/workspace/radar/api/tests/mocks/invalid_function_attributes/bad/src/lib.rs:12:7-14"
+        ]
+    }
+]
